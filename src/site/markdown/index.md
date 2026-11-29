@@ -1,7 +1,3 @@
-title: Introduction
-author: Dennis Lundberg
-date: 2007-03-24
-
 # Taglist Maven Plugin
 
 The Taglist Maven Plugin generates a report on various tags found in the code,

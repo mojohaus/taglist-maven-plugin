@@ -1,7 +1,3 @@
-title: Usage
-author:
-- Fabrice Bellingard
-
 Usage
 =====
 

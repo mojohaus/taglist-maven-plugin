@@ -1,8 +1,3 @@
-title: Counting Tags
-author:
-- Dennis Lundberg
-date: 2007-08-09
-
 Counting Tags
 =============
 
