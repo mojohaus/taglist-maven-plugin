@@ -20,6 +20,8 @@ package org.codehaus.mojo.taglist;
  */
 
 import java.io.File;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
@@ -277,7 +279,7 @@ class TaglistMojoBasicConfigTest extends AbstractTaglistMojoTestCase {
 
         String actualXml = getGeneratedXMLOutput(mojo);
 
-        File expectedFile = new File(
+        Path expectedFile = Paths.get(
                 MojoExtension.getBasedir(), "/target/test-classes/unit/basic-config-test/expected-taglist.xml");
         String expectedXml = readFileContentWithoutNewLine(expectedFile);
 
