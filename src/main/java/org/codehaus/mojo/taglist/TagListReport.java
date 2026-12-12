@@ -43,6 +43,7 @@ import org.apache.maven.reporting.MavenReportException;
 import org.codehaus.mojo.taglist.beans.FileReport;
 import org.codehaus.mojo.taglist.beans.TagReport;
 import org.codehaus.mojo.taglist.options.Tag;
+import org.codehaus.mojo.taglist.options.TagListOptions;
 import org.codehaus.mojo.taglist.output.TagListXMLComment;
 import org.codehaus.mojo.taglist.output.TagListXMLFile;
 import org.codehaus.mojo.taglist.output.TagListXMLReport;
@@ -181,7 +182,7 @@ public class TagListReport extends AbstractMavenReport {
      * @since 2.4
      */
     @Parameter
-    private org.codehaus.mojo.taglist.options.TagListOptions tagListOptions;
+    private TagListOptions tagListOptions;
 
     /**
      * Skip generating report if no tags found in sources.
