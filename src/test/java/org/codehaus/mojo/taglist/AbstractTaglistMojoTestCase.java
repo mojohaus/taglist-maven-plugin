@@ -6,6 +6,8 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.charset.Charset;
 import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Collections;
 import java.util.stream.Collectors;
 
@@ -88,11 +90,11 @@ abstract class AbstractTaglistMojoTestCase {
      * @throws IOException in case of generic I/O errors.
      */
     protected String getGeneratedOutput(TagListReport mojo) throws IOException {
-        File outputDir = mojo.getReportOutputDirectory();
+        Path outputDir = mojo.getReportOutputDirectory().toPath();
 
         String filename = mojo.getOutputName() + ".html";
-        File outputHtml = new File(outputDir, filename);
-        assertTrue(outputHtml.exists(), "Cannont find output html file");
+        Path outputHtml = outputDir.resolve(filename);
+        assertTrue(Files.exists(outputHtml), "Cannont find output html file");
         return readFileContentWithoutNewLine(outputHtml);
     }
 
@@ -104,16 +106,16 @@ abstract class AbstractTaglistMojoTestCase {
      * @throws IOException in case of generic I/O errors.
      */
     protected String getGeneratedXMLOutput(TagListReport mojo) throws IOException {
-        File outputDir = new File(mojo.getXMLOutputDirectory());
+        Path outputDir = Paths.get(mojo.getXMLOutputDirectory());
 
         String filename = mojo.getOutputName() + ".xml";
-        File outputXML = new File(outputDir, filename);
-        assertTrue(outputXML.exists(), "Cannont find output xml file");
+        Path outputXML = outputDir.resolve(filename);
+        assertTrue(Files.exists(outputXML), "Cannont find output xml file");
         return readFileContentWithoutNewLine(outputXML);
     }
 
-    protected String readFileContentWithoutNewLine(File file) throws IOException {
-        return Files.readAllLines(file.toPath(), Charset.forName(TEST_ENCODING)).stream()
+    protected String readFileContentWithoutNewLine(Path file) throws IOException {
+        return Files.readAllLines(file, Charset.forName(TEST_ENCODING)).stream()
                 .map(String::trim)
                 .collect(Collectors.joining());
     }
