@@ -380,4 +380,26 @@
       </plugin>
     </plugins>
   </reporting>
+
+  <profiles>
+    <profile>
+      <!-- JDK 28 disables ReflectionFactory.newConstructorForSerialization (JDK-8393262), which Objenesis
+           behind Mockito needs; drop once a released Objenesis has easymock/objenesis#555 -->
+      <id>jdk28-objenesis</id>
+      <activation>
+        <jdk>[28,)</jdk>
+      </activation>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-surefire-plugin</artifactId>
+            <configuration>
+              <argLine>-Duser.language=en -Djdk.reflect.allowNonSerializableConstruction=true</argLine>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
 </project>
