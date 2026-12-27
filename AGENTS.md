@@ -1,8 +1,5 @@
 # Agent guide for taglist-maven-plugin
 
-This file is for automated agents and human contributors working on this repository. It records
-what the code and the POMs do not make obvious.
-
 ## Layout
 
 - One module with one goal, `taglist` (`TagListReport`, a report mojo), in
@@ -20,13 +17,15 @@ what the code and the POMs do not make obvious.
 
 - On a local build Spotless applies the formatting; it also reformats Markdown, so run
   `mvn spotless:apply` after editing the README or this file.
-- The parent, `mojo-parent`, sets `maven.compiler.release` to 8, so main code must use the Java 8
-  API.
+- Use the Java 8 API in main code (`mojo-parent` sets `maven.compiler.release` to 8).
 - The plugin compiles against the latest Maven 3.9.x (`mavenVersion`) and declares a literal
   `<prerequisites><maven>3.9.0</maven>`; keep the two apart, so raising `mavenVersion` does not
   raise the prerequisite.
 
 ## Unit tests
+
+For matching changes, include a matching and a nonmatching comment. Check the reported file, line
+and count.
 
 - JUnit 5 with the Maven plugin testing harness: test classes extend
   `AbstractTaglistMojoTestCase`, which carries `@MojoTest`, and inject `TagListReport` from a test
@@ -57,14 +56,11 @@ what the code and the POMs do not make obvious.
   (the shared build workflow, which builds on Linux, Windows and macOS with several JDKs); its
   default build goal is `-P "?run-its" verify`. Branches in this repository build under the push event, so look at the
   push run for a pull request from a same-repository branch.
-- Pull requests are squash- or rebase-merged; merge commits are disabled. Release Drafter builds
-  the release notes from the titles and labels, so the title should describe the change for a
-  user.
+- Squash or rebase only. Release Drafter uses PR titles and labels, so describe the change for users.
 
 ## Documentation updates
 
-A change that users or contributors can notice ships with the documentation it affects, in the same
-pull request. A refactor with no visible effect needs none.
+Update affected docs in the same PR for user or contributor changes. Internal refactors need no docs.
 
 - The goal page is generated from the Javadoc of `TagListReport` and the type pages from the
   `.mdo` descriptions: a new or changed parameter gets a description, its `property` name, its
