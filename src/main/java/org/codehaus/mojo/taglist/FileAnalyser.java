@@ -283,13 +283,10 @@ public class FileAnalyser {
      * @return "*" or "//" or null.
      */
     private String extractCommentType(String currentLine, int index) {
-        String commentType = null;
         String beforeTag = currentLine.substring(0, index).trim();
         if (beforeTag.endsWith(SLASH_COMMENT)) {
-            commentType = SLASH_COMMENT;
-        } else if (beforeTag.endsWith(STAR_COMMENT)) {
-            commentType = STAR_COMMENT;
+            return SLASH_COMMENT;
         }
-        return commentType;
+        return beforeTag.endsWith(STAR_COMMENT) ? STAR_COMMENT : null;
     }
 }
